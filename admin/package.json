@@ -18,7 +18,7 @@
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
-    "@astrojs/node": "^8.0.0",
+    "@astrojs/node": "^11.2.2",
     "@playwright/test": "^1.40.0",
     "@types/node": "^20.0.0",
     "@types/react": "^19.2.17",
