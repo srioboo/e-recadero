@@ -2,7 +2,7 @@ plugins {
 	java
 	id("org.springframework.boot") version "3.4.3"
 	id("io.spring.dependency-management") version "1.1.7"
-	id("org.flywaydb.flyway") version "9.22.3"
+	id("org.flywaydb.flyway") version "13.15.0"
 	id("jacoco")
 	id("com.github.spotbugs") version "6.0.9"
 	id("checkstyle")
