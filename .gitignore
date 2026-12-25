@@ -145,3 +145,33 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# --- Base de plantilla-repositorio ---
+
+# Sistema operativo
+Desktop.ini
+
+# Editores e IDEs
+.idea/*
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*~
+
+# Variables de entorno y secretos
+.env.*
+!.env.example
+
+# Logs y temporales
+tmp/
+
+# Dependencias y builds habituales
+build/
+coverage/
+__pycache__/
+.venv/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
