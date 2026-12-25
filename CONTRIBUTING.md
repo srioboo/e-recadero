@@ -13,6 +13,7 @@ Thank you for your interest in contributing to E-Recadero! This document provide
 - [Testing](#testing)
 - [Documentation](#documentation)
 - [Release Process](#release-process)
+- [Security](#security)
 
 ---
 
@@ -47,13 +48,14 @@ We are committed to providing a welcoming and inclusive environment. Please be r
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-org/e-recadero.git
+   git clone https://github.com/srioboo/e-recadero.git
    cd e-recadero
    ```
 
-2. **Create a feature branch**:
+2. **Create a task branch from `develop`** (see [Working on Features](#working-on-features)):
    ```bash
-   git checkout -b feature/your-feature-name
+   git switch develop && git pull --rebase
+   git switch -c feat/<issue-number>-short-description
    ```
 
 3. **Install dependencies**:
@@ -103,12 +105,15 @@ e-recadero/
 
 ### Working on Features
 
-1. **Create a feature branch from `main`**:
+1. **Create a task branch from `develop`** (the default branch; `main` only holds what is released):
    ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feature/my-feature
+   git switch develop && git pull --rebase
+   git switch -c feat/12-cart-totals
    ```
+   Branch names follow `<type>/<issue-number>-short-description`, using the Conventional Commits
+   type (`feat/`, `fix/`, `docs/`...). Urgent fixes to released code use `hotfix/<n>-...` from `main`
+   (see [Hotfixes](#hotfixes)). Keep the branch up to date with `git rebase origin/develop`, never
+   with `merge`: history is linear.
 
 2. **Make your changes** in the appropriate directory:
    - Admin dashboard features → `admin/src/`
@@ -272,7 +277,14 @@ Use clear, descriptive commit messages following the format:
 - **refactor**: Code refactoring without feature changes
 - **perf**: Performance improvements
 - **test**: Test additions/modifications
-- **chore**: Build, dependencies, tooling
+- **build**: Build system (Gradle, Astro, Docker)
+- **ci**: GitHub Actions and other CI
+- **chore**: Dependencies, tooling, maintenance
+- **content**: New or edited content
+- **revert**: Reverts a previous commit
+
+The subject starts in lowercase. The same list is enforced on PR titles by
+[`.github/workflows/pr-title.yml`](.github/workflows/pr-title.yml).
 
 ### Examples
 
@@ -304,36 +316,28 @@ git commit -m "refactor(shared): simplify i18n helper functions"
 
 3. **Clean commit history**:
    ```bash
-   git rebase -i main    # Squash related commits
-   git push origin feature/my-feature --force-with-lease
+   git fetch origin
+   git rebase -i origin/develop   # Squash related commits
+   git push --force-with-lease
+   gh pr create                   # base: develop
    ```
 
 ### PR Template
 
-```markdown
-## Description
-Brief description of changes
+Opening a PR fills in [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)
+(description, `Closes #<n>`, type of change, how to test it and checklist).
 
-## Type of Change
-- [ ] New feature
-- [ ] Bug fix
-- [ ] Documentation update
-- [ ] Performance improvement
+- The **PR title** must follow Conventional Commits; the **PR title** Action validates it.
+- PRs to `main` are only accepted from `develop` or `hotfix/*` (checked by the **PR origen** Action).
 
-## Related Issues
-Closes #123
+### Merging
 
-## Testing Done
-- [ ] Unit tests added/updated
-- [ ] Manual testing on localhost
-- [ ] Tested on multiple browsers
+| Method               | When                                                                 |
+| -------------------- | -------------------------------------------------------------------- |
+| **Rebase and merge** | Commits already cleaned up locally; always for `develop`/`hotfix/*` → `main` |
+| **Squash and merge** | Task branch → `develop` when you prefer a single commit (message = PR title) |
 
-## Checklist
-- [ ] Code follows style guide
-- [ ] Documentation updated
-- [ ] No breaking changes
-- [ ] Tested in admin and front
-```
+Merge commits are disabled. Task branches are deleted after merging; `develop` is never deleted.
 
 ---
 
@@ -440,6 +444,16 @@ Uses [Semantic Versioning](https://semver.org/):
 
 ### Release Steps
 
+0. **Publish `develop` to `main`**:
+   ```bash
+   bash .github/sync-develop.sh   # only acts if main has commits develop lacks
+   gh pr create --base main --head develop --title "chore(release): v1.1.0"
+   ```
+   Merge it with **Rebase and merge** and then run `bash .github/sync-develop.sh` again so that
+   `develop` matches `main` (GitHub rewrites the SHAs when rebasing). Steps 1–4 below (version,
+   CHANGELOG, tag) are then done on `main`.
+
+
 1. **Update version** in `package.json`:
    ```json
    "version": "1.1.0"
@@ -470,6 +484,27 @@ Uses [Semantic Versioning](https://semver.org/):
    ./scripts/build.sh
    # Deploy dist/ to production
    ```
+
+### Hotfixes
+
+To fix something already released without shipping what is pending in `develop`:
+
+```bash
+git fetch origin
+git switch -c hotfix/45-login-error origin/main
+# fix, commit (fix: ...)
+git push -u origin hotfix/45-login-error
+gh pr create --base main --title "fix: correct the login error"
+```
+
+Merge with **Rebase and merge**, then run `bash .github/sync-develop.sh` to bring the fix into
+`develop`. The **Hotfix issues** Action closes the issues referenced with `Closes #<n>`.
+
+---
+
+## Security
+
+Do not report vulnerabilities in public issues; follow [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -533,7 +568,7 @@ Set breakpoints and use "Run and Debug" (Ctrl+Shift+D)
 ## Getting Help
 
 - **Documentation**: Read [Astro Docs](https://docs.astro.build/)
-- **Issues**: Search existing [GitHub Issues](https://github.com/your-org/e-recadero/issues)
+- **Issues**: Search existing [GitHub Issues](https://github.com/srioboo/e-recadero/issues)
 - **Discussions**: Join team chat/Slack
 - **PRs**: Our team will review and provide feedback
 
