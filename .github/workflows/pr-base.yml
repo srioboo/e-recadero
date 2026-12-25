@@ -1,0 +1,39 @@
+# Los PR hacia main solo pueden venir de develop (publicación) o de una rama
+# hotfix/* (corrección urgente). Ver CONTRIBUTING.md.
+# setup.sh marca este check como obligatorio en main.
+#
+# Nota: con pull_request_target se ejecuta la versión de este fichero que hay en
+# main, así que un cambio aquí solo tiene efecto después de publicarlo.
+name: PR origen
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  allowed-source:
+    name: Origen del PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar que el PR viene de develop o de hotfix/*
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+            echo "::error::Los PR a main no pueden venir de un fork ($HEAD_REPO). Abre el PR contra develop."
+            exit 1
+          fi
+          case "$HEAD_REF" in
+            develop)   echo "Publicación desde develop: ok" ;;
+            hotfix/?*)
+              echo "Corrección urgente desde $HEAD_REF: ok"
+              echo "::notice title=Tras fusionar este hotfix::Ejecuta bash .github/sync-develop.sh para llevar la corrección a develop. Las issues de 'Closes #' las cierra la Action Hotfix issues." ;;
+            *)
+              echo "::error::Los PR a main solo pueden venir de 'develop' o de 'hotfix/*' (este viene de '$HEAD_REF'). Cambia la rama base del PR a develop."
+              exit 1 ;;
+          esac

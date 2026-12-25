@@ -1,0 +1,75 @@
+# Dependabot abre PRs para mantener las dependencias al día.
+# https://docs.github.com/es/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Los títulos de sus PR llevan el prefijo de Conventional Commits ("ci: bump ...",
+# "chore(deps): bump ...") para que pasen la Action "PR title".
+# Los PR van a develop, la rama de integración (ver CONTRIBUTING.md).
+version: 2
+updates:
+  # Versiones de las GitHub Actions usadas en .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    labels:
+      - dependencies
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: gradle
+    directory: /back
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    labels:
+      - dependencies
+    open-pull-requests-limit: 5
+    groups:
+      gradle-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directories:
+      - "/front"
+      - "/admin"
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    labels:
+      - dependencies
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: docker
+    directory: /back
+    target-branch: develop
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+      include: scope
+    labels:
+      - dependencies
+    open-pull-requests-limit: 5
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - minor
+          - patch
