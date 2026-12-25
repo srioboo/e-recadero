@@ -1,0 +1,10 @@
+# false obliga a usar una de las plantillas; pon true si quieres permitir issues en blanco.
+blank_issues_enabled: false
+
+# Enlaces que aparecen en el selector de "New issue".
+# El enlace para reportar vulnerabilidades lo añade GitHub automáticamente a partir de SECURITY.md.
+# Descomenta y adapta los que apliquen (la URL debe ser válida o GitHub ignorará el fichero).
+# contact_links:
+#   - name: 💬 Preguntas y dudas
+#     url: https://github.com/OWNER/REPO/discussions
+#     about: Para preguntas generales usa Discussions en lugar de abrir una issue.

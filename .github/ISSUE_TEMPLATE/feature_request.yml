@@ -1,0 +1,35 @@
+name: ✨ Feature request
+description: Nueva funcionalidad o mejora
+title: "[Feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción
+      description: ¿Qué quieres añadir o mejorar?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivación
+      description: ¿Qué problema resuelve? ¿Por qué es útil o necesario?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas
+      description: Otras soluciones o enfoques que hayas valorado.
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notas adicionales
+      description: Enlaces, referencias, capturas, etc.
+    validations:
+      required: false

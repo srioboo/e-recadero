@@ -1,0 +1,39 @@
+# Valida que el título del PR siga Conventional Commits (p. ej. "feat: añadir login").
+# Útil sobre todo con "Squash and merge", donde el título del PR es el mensaje del commit en main.
+name: PR title
+
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-commits:
+    name: Validar título
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Mantén esta lista alineada con PULL_REQUEST_TEMPLATE.md y CONTRIBUTING.md
+          types: |
+            feat
+            fix
+            docs
+            refactor
+            chore
+            content
+            test
+            ci
+            perf
+            style
+            build
+            revert
+          requireScope: false
+          # El asunto no puede empezar en mayúscula ("feat: Añadir" ✗, "feat: añadir" ✓)
+          subjectPattern: ^(?![A-ZÁÉÍÓÚÑ]).+$
+          subjectPatternError: |
+            El asunto "{subject}" del título "{title}" no debe empezar en mayúscula.
