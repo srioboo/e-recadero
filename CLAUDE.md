@@ -32,6 +32,8 @@ Monorepo with three independent apps: `front` (public storefront, Astro), `admin
 
 Before starting new backend or frontend work, check the relevant `tasks.md` (`specs/002-backend-ecommerce/tasks.md` for backend `T0xx` IDs, `specs/001-migrate-svelte-astro/tasks-frontend.md` for frontend `F0xx` IDs) — these are checkbox-tracked and are the source of truth for what's done vs. pending, not the README.
 
+The project's GitHub wiki lives in the sibling repo `../e-recadero.wiki/` (separate git repository, not part of this one). After completing a feature, spec, or any non-trivial task here, invoke the `wiki-maintainer` agent (`.claude/agents/wiki-maintainer.md`) to keep it in sync — do this proactively, without waiting to be asked.
+
 ## Commands
 
 ### Backend (`back/`)
