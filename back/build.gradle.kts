@@ -1,6 +1,6 @@
 plugins {
 	java
-	id("org.springframework.boot") version "3.4.3"
+	id("org.springframework.boot") version "3.5.16"
 	id("io.spring.dependency-management") version "1.1.7"
 	id("org.flywaydb.flyway") version "13.15.0"
 	id("jacoco")
@@ -23,8 +23,8 @@ repositories {
 	maven { url = uri("https://repo.spring.io/snapshot") }
 }
 
-extra["springCloudVersion"] = "2024.0.0"
-extra["springModulithVersion"] = "1.1.5"
+extra["springCloudVersion"] = "2025.0.3"
+extra["springModulithVersion"] = "1.4.14"
 // Overrides the Testcontainers BOM version managed by Spring Boot, so every
 // org.testcontainers artifact (direct or transitive) resolves to the same version.
 extra["testcontainers.version"] = "2.0.5"
