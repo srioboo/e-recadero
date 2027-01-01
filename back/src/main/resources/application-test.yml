@@ -2,8 +2,8 @@
 # Used for integration and unit tests. The datasource is a real PostgreSQL
 # instance provisioned by Testcontainers (see TestcontainersConfiguration),
 # so tests run against the same database engine as production. The
-# spring.datasource.* values below are placeholders overridden at runtime
-# via @DynamicPropertySource.
+# spring.datasource.* and Redis values below are placeholders: the
+# @ServiceConnection containers replace them at runtime.
 # Activate with: spring.profiles.active=test or @ActiveProfiles("test")
 
 spring:
@@ -32,7 +32,7 @@ spring:
         format_sql: false
         generate_statistics: false
   
-  # PostgreSQL via Testcontainers; overridden by TestcontainersConfiguration
+  # Placeholder: replaced by the @ServiceConnection container in TestcontainersConfiguration
   datasource:
     url: jdbc:postgresql://localhost:5432/recadero_test
     driver-class-name: org.postgresql.Driver
