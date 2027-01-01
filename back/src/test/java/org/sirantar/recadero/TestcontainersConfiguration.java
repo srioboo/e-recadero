@@ -1,8 +1,8 @@
 package org.sirantar.recadero;
 
 import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Bean;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
@@ -10,37 +10,30 @@ import org.testcontainers.utility.DockerImageName;
 /**
  * Shared Testcontainers setup for integration tests.
  *
- * The containers are started once and exposed through Spring's dynamic
- * property registry so Spring Boot tests can reuse the same wiring.
+ * <p>The containers are declared as {@link ServiceConnection} beans, so Spring
+ * Boot derives the datasource and Redis connection details from them and
+ * ignores the placeholder values in {@code application-test.yml}.
+ * A {@code @DynamicPropertySource} method here would not work: Spring only
+ * reads those on the test class hierarchy, not on an imported configuration
+ * (see #42). Spring caches the context, so the containers are started once
+ * and reused by every test that shares the same configuration.
  */
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 
-  private static final PostgreSQLContainer<?> POSTGRESQL_CONTAINER =
-      new PostgreSQLContainer<>(DockerImageName.parse("postgres:16.2-alpine"))
-          .withDatabaseName("recadero_test")
-          .withUsername("recadero")
-          .withPassword("recadero123");
-
-  private static final GenericContainer<?> REDIS_CONTAINER =
-      new GenericContainer<>(DockerImageName.parse("redis:7.2-alpine"))
-          .withExposedPorts(6379);
-
-  static {
-    POSTGRESQL_CONTAINER.start();
-    REDIS_CONTAINER.start();
+  @Bean
+  @ServiceConnection
+  PostgreSQLContainer<?> postgresContainer() {
+    return new PostgreSQLContainer<>(DockerImageName.parse("postgres:16.2-alpine"))
+        .withDatabaseName("recadero_test")
+        .withUsername("recadero")
+        .withPassword("recadero123");
   }
 
-  @DynamicPropertySource
-  static void registerProperties(DynamicPropertyRegistry registry) {
-    registry.add("spring.datasource.url", POSTGRESQL_CONTAINER::getJdbcUrl);
-    registry.add("spring.datasource.username", POSTGRESQL_CONTAINER::getUsername);
-    registry.add("spring.datasource.password", POSTGRESQL_CONTAINER::getPassword);
-    registry.add("spring.datasource.driver-class-name", POSTGRESQL_CONTAINER::getDriverClassName);
-
-    registry.add("spring.redis.host", REDIS_CONTAINER::getHost);
-    registry.add("spring.redis.port", () -> REDIS_CONTAINER.getMappedPort(6379));
-    registry.add("spring.data.redis.host", REDIS_CONTAINER::getHost);
-    registry.add("spring.data.redis.port", () -> REDIS_CONTAINER.getMappedPort(6379));
+  @Bean
+  @ServiceConnection(name = "redis")
+  GenericContainer<?> redisContainer() {
+    return new GenericContainer<>(DockerImageName.parse("redis:7.2-alpine"))
+        .withExposedPorts(6379);
   }
 }

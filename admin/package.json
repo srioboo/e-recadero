@@ -12,18 +12,18 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/react": "^3.6.3",
-    "astro": "^4.0.0",
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
-    "@astrojs/node": "^8.0.0",
+    "@astrojs/node": "^11.2.3",
     "@playwright/test": "^1.40.0",
-    "@types/node": "^20.0.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "typescript": "^5.0.0",
+    "typescript": "^7.1.2",
     "vitest": "^1.0.0"
   },
   "engines": {

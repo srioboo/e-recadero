@@ -2,7 +2,7 @@ plugins {
 	java
 	id("org.springframework.boot") version "3.4.3"
 	id("io.spring.dependency-management") version "1.1.7"
-	id("org.flywaydb.flyway") version "9.22.3"
+	id("org.flywaydb.flyway") version "13.15.0"
 	id("jacoco")
 	id("com.github.spotbugs") version "6.0.9"
 	id("checkstyle")
@@ -77,16 +77,17 @@ dependencies {
 	// Testing
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.springframework.security:spring-security-test")
+	testImplementation("org.springframework.boot:spring-boot-testcontainers")
 	testImplementation("org.springframework.modulith:spring-modulith-starter-test:${property("springModulithVersion")}")
 	testImplementation("org.junit.jupiter:junit-jupiter-api")
 	testImplementation("org.junit.jupiter:junit-jupiter-engine")
 	testImplementation("org.mockito:mockito-core:5.7.0")
 	testImplementation("org.mockito:mockito-junit-jupiter:5.7.0")
 	testImplementation("org.assertj:assertj-core:3.24.1")
-	testImplementation("org.testcontainers:testcontainers:1.19.7")
-	testImplementation("org.testcontainers:junit-jupiter:1.19.7")
-	testImplementation("org.testcontainers:postgresql:1.19.7")
-	testImplementation("org.testcontainers:kafka:1.19.7")
+	testImplementation("org.testcontainers:testcontainers:2.0.5")
+	testImplementation("org.testcontainers:junit-jupiter:1.21.4")
+	testImplementation("org.testcontainers:postgresql:1.21.4")
+	testImplementation("org.testcontainers:kafka:1.21.4")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
