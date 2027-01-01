@@ -4,7 +4,7 @@ plugins {
 	id("io.spring.dependency-management") version "1.1.7"
 	id("org.flywaydb.flyway") version "13.15.0"
 	id("jacoco")
-	id("com.github.spotbugs") version "6.0.9"
+	id("com.github.spotbugs") version "6.5.15"
 	id("checkstyle")
 }
 
@@ -61,17 +61,17 @@ dependencies {
 	
 	// Mapping & Utilities
 	implementation("org.projectlombok:lombok")
-	implementation("org.mapstruct:mapstruct:1.5.5.Final")
-	annotationProcessor("org.mapstruct:mapstruct-processor:1.5.5.Final")
+	implementation("org.mapstruct:mapstruct:1.7.0")
+	annotationProcessor("org.mapstruct:mapstruct-processor:1.7.0")
 	annotationProcessor("org.projectlombok:lombok")
 	
 	// API Documentation
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0")
 	
 	// JWT Token Generation & Validation
-	implementation("io.jsonwebtoken:jjwt-api:0.11.5")
-	runtimeOnly("io.jsonwebtoken:jjwt-impl:0.11.5")
-	runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.11.5")
+	implementation("io.jsonwebtoken:jjwt-api:0.13.0")
+	runtimeOnly("io.jsonwebtoken:jjwt-impl:0.13.0")
+	runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.13.0")
 	
 	// Development Tools
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
@@ -84,9 +84,9 @@ dependencies {
 	testImplementation("org.springframework.modulith:spring-modulith-starter-test:${property("springModulithVersion")}")
 	testImplementation("org.junit.jupiter:junit-jupiter-api")
 	testImplementation("org.junit.jupiter:junit-jupiter-engine")
-	testImplementation("org.mockito:mockito-core:5.7.0")
-	testImplementation("org.mockito:mockito-junit-jupiter:5.7.0")
-	testImplementation("org.assertj:assertj-core:3.24.1")
+	testImplementation("org.mockito:mockito-core:5.25.0")
+	testImplementation("org.mockito:mockito-junit-jupiter:5.25.0")
+	testImplementation("org.assertj:assertj-core:3.27.7")
 	// Versions come from the Testcontainers BOM (see testcontainers.version).
 	testImplementation("org.testcontainers:testcontainers")
 	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
