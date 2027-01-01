@@ -84,7 +84,7 @@ dependencies {
 	testImplementation("org.mockito:mockito-core:5.7.0")
 	testImplementation("org.mockito:mockito-junit-jupiter:5.7.0")
 	testImplementation("org.assertj:assertj-core:3.24.1")
-	testImplementation("org.testcontainers:testcontainers:1.21.4")
+	testImplementation("org.testcontainers:testcontainers:2.0.5")
 	testImplementation("org.testcontainers:junit-jupiter:1.21.4")
 	testImplementation("org.testcontainers:postgresql:1.21.4")
 	testImplementation("org.testcontainers:kafka:1.21.4")
