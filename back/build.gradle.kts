@@ -25,6 +25,9 @@ repositories {
 
 extra["springCloudVersion"] = "2024.0.0"
 extra["springModulithVersion"] = "1.1.5"
+// Overrides the Testcontainers BOM version managed by Spring Boot, so every
+// org.testcontainers artifact (direct or transitive) resolves to the same version.
+extra["testcontainers.version"] = "2.0.5"
 
 dependencyManagement {
 	imports {
@@ -84,10 +87,11 @@ dependencies {
 	testImplementation("org.mockito:mockito-core:5.7.0")
 	testImplementation("org.mockito:mockito-junit-jupiter:5.7.0")
 	testImplementation("org.assertj:assertj-core:3.24.1")
-	testImplementation("org.testcontainers:testcontainers:2.0.5")
-	testImplementation("org.testcontainers:junit-jupiter:1.21.4")
-	testImplementation("org.testcontainers:postgresql:1.21.4")
-	testImplementation("org.testcontainers:kafka:1.21.4")
+	// Versions come from the Testcontainers BOM (see testcontainers.version).
+	testImplementation("org.testcontainers:testcontainers")
+	testImplementation("org.testcontainers:testcontainers-junit-jupiter")
+	testImplementation("org.testcontainers:testcontainers-postgresql")
+	testImplementation("org.testcontainers:testcontainers-kafka")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
