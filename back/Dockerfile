@@ -1,6 +1,6 @@
 # Multi-stage build: compile with the Gradle wrapper, ship only the JRE + jar.
 
-FROM eclipse-temurin:21-jdk-jammy AS build
+FROM eclipse-temurin:25-jdk-jammy AS build
 WORKDIR /workspace
 
 COPY gradlew .
@@ -13,7 +13,7 @@ COPY config config
 
 RUN ./gradlew bootJar -x test -x checkstyleMain -x checkstyleTest -x spotbugsMain --no-daemon
 
-FROM eclipse-temurin:21-jre-jammy
+FROM eclipse-temurin:25-jre-jammy
 WORKDIR /app
 
 RUN addgroup --system recadero && adduser --system --ingroup recadero recadero
