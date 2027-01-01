@@ -1,7 +1,7 @@
 package org.sirantar.recadero;
 
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
@@ -16,6 +16,6 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 @Import(TestcontainersConfiguration.class)
 public abstract class AbstractSpringBootTest {
 
-  @MockBean
+  @MockitoBean
   protected JwtDecoder jwtDecoder;
 }

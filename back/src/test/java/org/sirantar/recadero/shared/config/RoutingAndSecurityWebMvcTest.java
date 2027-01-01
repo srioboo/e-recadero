@@ -20,7 +20,7 @@ import org.sirantar.recadero.users.service.UserAuthenticationService;
 import org.sirantar.recadero.users.service.dto.LoginResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.context.TestPropertySource;
@@ -51,8 +51,8 @@ import org.springframework.test.web.servlet.MockMvc;
 class RoutingAndSecurityWebMvcTest {
 
   @Autowired private MockMvc mockMvc;
-  @MockBean private UserAuthenticationService authenticationService;
-  @MockBean private CatalogService catalogService;
+  @MockitoBean private UserAuthenticationService authenticationService;
+  @MockitoBean private CatalogService catalogService;
 
   @Test
   void publicLoginEndpointIsReachableWithoutAuthentication() throws Exception {
