@@ -5,7 +5,7 @@ export default defineConfig({
   server: {
     port: 3001,
   },
-  output: 'hybrid',
+  output: 'static',
   adapter: node({
     mode: 'standalone',
   }),
