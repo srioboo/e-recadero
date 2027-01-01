@@ -7,7 +7,7 @@
     "dev": "astro dev --port 3000",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "tsc --noEmit",
+    "check": "astro sync && tsc --noEmit",
     "test": "vitest",
     "test:e2e": "playwright test"
   },

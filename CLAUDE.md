@@ -61,7 +61,7 @@ Both apps share the same script names:
 npm run dev          # front: :3001, admin: :3000
 npm run build
 npm run preview
-npm run check        # tsc --noEmit
+npm run check        # astro sync + tsc --noEmit
 npm test             # vitest
 npx vitest run <path>              # single test file
 npm run test:e2e     # playwright
