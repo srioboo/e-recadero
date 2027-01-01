@@ -1,0 +1,59 @@
+# Compila y prueba front y admin en cada PR y en cada push a develop y main,
+# para no tener que probar a mano los cambios (en especial los PR de Dependabot).
+#
+# Sin filtro paths: si estos checks se exigen en un ruleset, un filtro dejaría
+# pendientes para siempre los PR que no tocan las apps.
+# La versión de Node sale de .nvmrc.
+#
+# Fuera de alcance por ahora (ver #73): tests e2e (Playwright) y npm audit.
+name: Frontend CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un push nuevo al mismo PR o rama cancela la ejecución anterior.
+concurrency:
+  group: frontend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [front, admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Check
+        run: npm run check
+
+      - name: Tests unitarios
+        run: npm test -- --run
+
+      # /catalog se prerenderiza y llama al backend durante el build; sin backend
+      # lo registra como error y sigue, así que el build no falla por ello.
+      - name: Build
+        run: npm run build
